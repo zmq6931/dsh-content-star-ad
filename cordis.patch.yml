@@ -1,0 +1,5 @@
+# DSH-Content-Star-ad profile patch layer.
+# Host half: the state route. Browser half: loaded from the package's dsh.client declaration.
+- insert:
+    - id: content-star-ad
+      name: 'dsh-content-star-ad'

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-content-star-ad",
+  "version": "0.2.1",
+  "description": "DeepSeek Harness (DSH) plugin: Content_Star bookmarks for sessions and workspaces with custom categories, shapes, and colors.",
+  "license": "MIT",
+  "author": "Andy (https://github.com/zmq6931)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zmq6931/dsh-content-star-ad.git"
+  },
+  "homepage": "https://github.com/zmq6931/dsh-content-star-ad#readme",
+  "bugs": {
+    "url": "https://github.com/zmq6931/dsh-content-star-ad/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "bookmarks",
+    "favorites",
+    "sidebar"
+  ],
+  "scripts": {
+    "test": "node --test tests/hierarchy.test.cjs"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": "1",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  }
+}
