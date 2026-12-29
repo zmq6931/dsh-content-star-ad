@@ -242,7 +242,40 @@ async function main() {
   assert(byClass(bareTree, 'dcsa-ws-group').length === 0, 'no group without a workspace star')
   assert(byClass(bareTree, 'dcsa-star-row').length === 1, 'bare session is still listed')
 
-  console.log('PASS: workspace > session hierarchy, collapse state, plain-workspace fallback')
+  // 4. Starred sessions under a workspace are sorted alphabetically by display title.
+  const sortedState = {
+    version: 2,
+    categories: STATE.categories,
+    stars: [
+      { id: 'ws-sort', type: 'workspace', targetId: 'ws-sort', categoryId: 'cat-mcp', title: 'Sorted workspace', createdAt: 1 },
+      { id: 'sess-z', type: 'session', targetId: 'sz', categoryId: 'cat-mcp', title: 'Zulu', createdAt: 2 },
+      { id: 'sess-a', type: 'session', targetId: 'sa', categoryId: 'cat-mcp', title: 'alpha', createdAt: 3 },
+      { id: 'sess-b', type: 'session', targetId: 'sb', categoryId: 'cat-mcp', title: 'Beta', createdAt: 4 },
+    ],
+  }
+  const sortedSessions = {
+    byId: {
+      sz: { displayTitle: 'Zulu' },
+      sa: { displayTitle: 'alpha' },
+      sb: { displayTitle: 'Beta' },
+    },
+  }
+  const sortedWorkspaces = {
+    items: [{ workspaceId: 'ws-sort', title: 'Sorted workspace', path: 'C:\\\\sorted', sessionIds: ['sz', 'sa', 'sb'] }],
+    archivedSessionIds: [],
+  }
+  const sortedPlugin = await loadPlugin(sortedState, createStorage())
+  const sortedTree = sortedPlugin.components['sidebar.right.pane.tab']({
+    ...props,
+    useSessions: (selector) => selector(sortedSessions),
+    useWorkspaces: (selector) => selector(sortedWorkspaces),
+  })
+  const sortedChildren = byClass(sortedTree, 'dcsa-ws-children')[0]
+  const sortedTitles = byClass(sortedChildren, 'dcsa-star-title').map(textOf)
+  assert(JSON.stringify(sortedTitles) === JSON.stringify(['alpha', 'Beta', 'Zulu']),
+    'workspace session children sort alphabetically: ' + JSON.stringify(sortedTitles))
+
+  console.log('PASS: workspace > session hierarchy, alphabetical children, collapse state, plain-workspace fallback')
 }
 
 main().catch((error) => { console.error(error.stack || error); process.exit(1) })

@@ -29,7 +29,7 @@
 - Star 是**指向** session 或 workspace 的收藏，不复制会话，也不会把它从原来的 Workspace 列表中移走。
 - 列表行从左到右是：**自定义分类图标 → workspace/session 图标 → 名字 → 其余信息**。workspace 用带浅填充的文件夹图标，session 用带三个点的圆形聊天气泡（父级 workspace 行和缩进的 session 子行相同）；行尾仍保留 `Workspace` / `Session` 文字徽章。类型图标是中性色，分类形状/颜色仍保留。
 - 分类是单层的用户分组；一颗 Star 只属于一个分类，未指定时归入「未分类」。
-- 分类按名称字母升序（不区分大小写，中文按拼音顺序）；只是显示排序，不改写 `categories` 的存储顺序。隐式「未分类」组如存在则固定在最后。
+- 分类按名称字母升序（不区分大小写，中文按拼音顺序）；workspace 下面的 session 子项也按显示名称用同一规则排序。只是显示排序，不改写 `categories` 或 Star 的存储顺序。隐式「未分类」组如存在则固定在最后。
 - Filter 只影响 Content_Star 列表的显示，不改数据；全隐藏时显示一个可重新打开 Filter 的空状态。标题上的 `Stars: shown / total` 对应当前可见的 Star 数。
 - **一个分类只有一种形状和一种颜色**。形状和颜色定义在分类上：改分类样式，该分类里所有 Star 一起更新；给 Star 换分类，它也立即使用新分类的样式。Star 编辑窗口里的名字、形状、颜色控件修改的是整个分类，不是单独改一颗 Star。
 - **workspace 是父级，它下面已标星的 session 必须与它同一分类**。workspace 已分类时，给未标星 session 加标记会默认选中 workspace 的分类，其他分类仍然可见但不可选；已标星的 session 可以改分类，但保存时会连同 workspace 和这个 workspace 下所有已标星 session 一起改。未标星的 session 不受影响，也不会自动加入。若 workspace 还没标记、但下面已有分类不一致的已标星 session，第一次标记 workspace 会先弹出统一确认；同意则全部统一成所选分类，取消则什么都不改。

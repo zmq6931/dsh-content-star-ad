@@ -1699,11 +1699,20 @@ window.__ModuleLoader__.load({
             && memberIds.has(String(candidate.targetId))
           ))
           if (children.length === 0) continue
+          children.sort((left, right) => {
+            const leftTitle = describeStar(left, sessions, workspaces).title
+            const rightTitle = describeStar(right, sessions, workspaces).title
+            const compared = CATEGORY_NAME_COLLATOR === null
+              ? leftTitle.localeCompare(rightTitle)
+              : CATEGORY_NAME_COLLATOR.compare(leftTitle, rightTitle)
+            if (compared !== 0) return compared
+            return left.id < right.id ? -1 : left.id > right.id ? 1 : 0
+          })
           childrenByStarId.set(star.id, children)
           for (const child of children) nestedStarIds.add(child.id)
         }
         return { childrenByStarId, nestedStarIds }
-      }, [data, workspaces])
+      }, [data, sessions, workspaces])
 
       const toggleGroup = useCallback((key) => {
         setCollapsed((previous) => {
