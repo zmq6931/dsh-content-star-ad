@@ -22,7 +22,7 @@
 4. 点没有子项列表的 workspace 收藏，会进入这个 workspace 最近更新的 session；如果它还没有 session，则打开该 workspace。**如果这个 workspace 下面还有已标星的 session，它就是一个可折叠的父级行：只有行首独立的箭头负责展开/收起下面的 session；点 workspace 行本身不会有任何动作（既不进入 workspace，也不折叠）**。点下面的 session 行则直接进入该对话。进入后，如果这个 session 本身没有被收藏，相应的 workspace Star 行会显示 `Current`；如果该 session 也被收藏，则高亮那一行 session Star。
 5. `Edit star` 和右键菜单里的 `Edit star` 都会打开同一个窗口：可以改这个 Star 所属的分类、该分类的名字/形状/颜色，或移除 Star。分类标题行右侧的 `Edit category` 也能直接编辑分类（包括 Uncategorized）。第一次编辑 Uncategorized 并保存时，它变成真正的分类，原来所有未分类 Star 一起归入；分类标题行的 `Delete` 会先确认，删除分类时里面的 Star 会移到「未分类」。
 6. 在 Content_Star 列表里**右键任意 Star**，可以 `Rename session…` 或 `Rename workspace…`。这会调用 DSH 自己的重命名 API，修改 session/workspace 的**真实标题**（不是只改收藏标签），也可以从这里的菜单直接编辑或移除 Star。
-7. 右上角的 `Filter` 按钮会打开类别勾选面板。勾选或取消某一个类别会**立即**在后面的列表里显示/隐藏它，没有 Apply 或 Cancel；`Select all` / `Clear all` 也即时生效。点面板外面、按 `Esc` 或再点一次 `Filter` 只会关闭面板，不会撤销筛选。筛选结果会记住，新建的分类默认显示。
+7. 右上角的 `Filter` 按钮会打开类别勾选面板。勾选或取消某一个类别会**立即**在后面的列表里显示/隐藏它，没有 Apply 或 Cancel；`Select all` / `Clear all` 也即时生效。点面板外面、按 `Esc` 或再点一次 `Filter` 只会关闭面板，不会撤销筛选。筛选结果会记住，**所有 session 的 Content_Star 面板共享同一份筛选状态，切换 session 时实时同步**；新建的分类默认显示。
 
 ## 功能细节
 

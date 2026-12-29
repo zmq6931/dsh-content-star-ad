@@ -826,6 +826,36 @@ window.__ModuleLoader__.load({
         // The filter still works for this mount when localStorage is unavailable.
       }
     }
+
+    let hiddenCategoriesSnapshot = null
+    const hiddenCategoriesListeners = new Set()
+
+    function getHiddenCategoriesSnapshot() {
+      if (hiddenCategoriesSnapshot === null) hiddenCategoriesSnapshot = readHiddenCategories()
+      return hiddenCategoriesSnapshot
+    }
+
+    function subscribeHiddenCategories(listener) {
+      hiddenCategoriesListeners.add(listener)
+      return () => {
+        hiddenCategoriesListeners.delete(listener)
+      }
+    }
+
+    function updateHiddenCategories(updater) {
+      const previous = getHiddenCategoriesSnapshot()
+      const next = typeof updater === 'function' ? updater(previous) : updater
+      if (next === previous) return
+      hiddenCategoriesSnapshot = next
+      writeHiddenCategories(next)
+      for (const listener of Array.from(hiddenCategoriesListeners)) {
+        try {
+          listener()
+        } catch {
+          // One stale panel must not stop the others from syncing.
+        }
+      }
+    }
     //#endregion
 
     //#region navigation
@@ -1566,7 +1596,11 @@ window.__ModuleLoader__.load({
       const [deletingId, setDeletingId] = useState(null)
       const [notice, setNotice] = useState('')
       const [starMenu, setStarMenu] = useState(null)
-      const [hiddenCategories, setHiddenCategories] = useState(readHiddenCategories)
+      const hiddenCategories = React.useSyncExternalStore(
+        subscribeHiddenCategories,
+        getHiddenCategoriesSnapshot,
+        getHiddenCategoriesSnapshot,
+      )
       const [filterOpen, setFilterOpen] = useState(false)
 
       useEffect(() => {
@@ -1670,14 +1704,6 @@ window.__ModuleLoader__.load({
         }
         return { childrenByStarId, nestedStarIds }
       }, [data, workspaces])
-
-      const updateHiddenCategories = (updater) => {
-        setHiddenCategories((previous) => {
-          const next = typeof updater === 'function' ? updater(previous) : updater
-          writeHiddenCategories(next)
-          return next
-        })
-      }
 
       const toggleGroup = useCallback((key) => {
         setCollapsed((previous) => {
