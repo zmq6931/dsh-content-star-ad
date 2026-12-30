@@ -1681,6 +1681,16 @@ window.__ModuleLoader__.load({
       )
       const isFilterActive = visibleGroups.length !== groups.length
 
+      const compareStarOrder = useCallback((left, right) => {
+        const leftTitle = describeStar(left, sessions, workspaces).title
+        const rightTitle = describeStar(right, sessions, workspaces).title
+        const compared = CATEGORY_NAME_COLLATOR === null
+          ? leftTitle.localeCompare(rightTitle)
+          : CATEGORY_NAME_COLLATOR.compare(leftTitle, rightTitle)
+        if (compared !== 0) return compared
+        return left.id < right.id ? -1 : left.id > right.id ? 1 : 0
+      }, [sessions, workspaces])
+
       // A workspace star that has starred sessions of its own category owns them as
       // children: they are drawn under the workspace, not beside it. Workspace stars
       // without starred sessions keep their old behaviour (the row opens the workspace).
@@ -1699,20 +1709,12 @@ window.__ModuleLoader__.load({
             && memberIds.has(String(candidate.targetId))
           ))
           if (children.length === 0) continue
-          children.sort((left, right) => {
-            const leftTitle = describeStar(left, sessions, workspaces).title
-            const rightTitle = describeStar(right, sessions, workspaces).title
-            const compared = CATEGORY_NAME_COLLATOR === null
-              ? leftTitle.localeCompare(rightTitle)
-              : CATEGORY_NAME_COLLATOR.compare(leftTitle, rightTitle)
-            if (compared !== 0) return compared
-            return left.id < right.id ? -1 : left.id > right.id ? 1 : 0
-          })
+          children.sort(compareStarOrder)
           childrenByStarId.set(star.id, children)
           for (const child of children) nestedStarIds.add(child.id)
         }
         return { childrenByStarId, nestedStarIds }
-      }, [data, sessions, workspaces])
+      }, [data, sessions, workspaces, compareStarOrder])
 
       const toggleGroup = useCallback((key) => {
         setCollapsed((previous) => {
@@ -1908,6 +1910,9 @@ window.__ModuleLoader__.load({
         const closed = collapsed.has(key)
         const isRenaming = renamingId === group.key
         const isDeleting = deletingId === group.id && group.id !== null
+        const topLevelStars = group.stars
+          .filter((star) => !workspaceHierarchy.nestedStarIds.has(star.id))
+          .sort(compareStarOrder)
         return h('section', { key, className: 'dcsa-cat' },
           h('div', { className: 'dcsa-cat-head' },
             h('button', {
@@ -1983,8 +1988,7 @@ window.__ModuleLoader__.load({
           closed ? null : h('div', { className: 'dcsa-cat-body' },
             group.stars.length === 0
               ? h('div', { className: 'dcsa-cat-empty' }, t('category.empty'))
-              : group.stars.map((star) => {
-                if (workspaceHierarchy.nestedStarIds.has(star.id)) return null
+              : topLevelStars.map((star) => {
                 const children = workspaceHierarchy.childrenByStarId.get(star.id)
                 if (children !== undefined) return renderWorkspaceGroup(star, children)
                 return renderStarRow(star)

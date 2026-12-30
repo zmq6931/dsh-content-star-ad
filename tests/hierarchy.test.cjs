@@ -275,7 +275,35 @@ async function main() {
   assert(JSON.stringify(sortedTitles) === JSON.stringify(['alpha', 'Beta', 'Zulu']),
     'workspace session children sort alphabetically: ' + JSON.stringify(sortedTitles))
 
-  console.log('PASS: workspace > session hierarchy, alphabetical children, collapse state, plain-workspace fallback')
+  // 5. Stand-alone session rows without a workspace parent sort by display title too.
+  const flatState = {
+    version: 2,
+    categories: STATE.categories,
+    stars: [
+      { id: 'flat-z', type: 'session', targetId: 'fz', categoryId: 'cat-mcp', title: 'Zulu', createdAt: 1 },
+      { id: 'flat-a', type: 'session', targetId: 'fa', categoryId: 'cat-mcp', title: 'alpha', createdAt: 2 },
+      { id: 'flat-b', type: 'session', targetId: 'fb', categoryId: 'cat-mcp', title: 'Beta', createdAt: 3 },
+    ],
+  }
+  const flatSessions = {
+    byId: {
+      fz: { displayTitle: 'Zulu' },
+      fa: { displayTitle: 'alpha' },
+      fb: { displayTitle: 'Beta' },
+    },
+  }
+  const flatWorkspaces = { items: [], archivedSessionIds: [] }
+  const flatPlugin = await loadPlugin(flatState, createStorage())
+  const flatTree = flatPlugin.components['sidebar.right.pane.tab']({
+    ...props,
+    useSessions: (selector) => selector(flatSessions),
+    useWorkspaces: (selector) => selector(flatWorkspaces),
+  })
+  const flatTitles = byClass(flatTree, 'dcsa-star-title').map(textOf)
+  assert(JSON.stringify(flatTitles) === JSON.stringify(['alpha', 'Beta', 'Zulu']),
+    'stand-alone session rows sort alphabetically: ' + JSON.stringify(flatTitles))
+
+  console.log('PASS: workspace > session hierarchy, alphabetical session rows, collapse state, plain-workspace fallback')
 }
 
 main().catch((error) => { console.error(error.stack || error); process.exit(1) })
