@@ -60,7 +60,12 @@ git clone https://github.com/zmq6931/dsh-content-star-ad.git
       name: 'dsh-content-star-ad'
 ```
 
-显示名是 `DSH-Content-Star-ad`，包名是小写的 `dsh-content-star-ad`（npm 包名要求小写）。包需要 DSH `^0.3.0-rc.5`。
+显示名是 `DSH-Content-Star-ad`，包名是小写的 `dsh-content-star-ad`（npm 包名要求小写）。当前版本需要 DSH `^0.4.0-rc.2`。
+
+## 版本兼容
+
+- `dsh-content-star-ad@0.2.2`：DSH `^0.4.0-rc.2`（更新到 DSH 0.4 后的兼容版本）
+- `dsh-content-star-ad@0.2.1`：DSH `^0.3.0-rc.5`
 
 ## 开发者
 

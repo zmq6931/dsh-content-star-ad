@@ -1,6 +1,6 @@
 {
   "name": "dsh-content-star-ad",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DeepSeek Harness (DSH) plugin: Content_Star bookmarks for sessions and workspaces with custom categories, shapes, and colors.",
   "license": "MIT",
   "author": "Andy (https://github.com/zmq6931)",
@@ -58,6 +58,6 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.2"
   }
 }

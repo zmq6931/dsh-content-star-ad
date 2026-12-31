@@ -16,7 +16,7 @@ window.__ModuleLoader__.load({
     const TAB_ID = 'dsh-content-star-ad/panel'
     const TAB_KIND = 'contentstar'
     const GUIDE_ENTRY_ID = 'my-star'
-    const CLIENT_VERSION = '0.2.1'
+    const CLIENT_VERSION = '0.2.2'
     const DEFAULT_SHAPE = 'star'
     const DEFAULT_COLOR = '#f6b94d'
     const COLLAPSE_KEY = 'dsh-content-star-ad:collapsed'
